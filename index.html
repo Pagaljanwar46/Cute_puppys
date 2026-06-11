@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Photo & Location Logger</title>
+  <script type="module">
+    // Import Firebase SDKs
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDm7p8eOtJol2B8FTIVxzGM1Kx4ML3df10",
+      authDomain: "location-finder-e2dee.firebaseapp.com",
+      projectId: "location-finder-e2dee",
+      storageBucket: "location-finder-e2dee.appspot.com",
+      messagingSenderId: "607559733664",
+      appId: "1:607559733664:web:45309ca4c605bfd833d4c5",
+      measurementId: "G-BXQ0JT9REJ"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Get location and save to Firestore
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(async (position) => {
+        try {
+          await addDoc(collection(db, "locations"), {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            timestamp: new Date()
+          });
+          console.log("Location saved!");
+        } catch (e) {
+          console.error("Error adding document: ", e);
+        }
+      });
+    } else {
+      alert("Geolocation not supported by this browser.");
+    }
+  </script>
+</head>
+<body>
+  <h2>Welcome!</h2>
+  <img src="https://example.com/photo.jpg" alt="Photo" width="400">
+</body>
+</html>
